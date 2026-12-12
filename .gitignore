@@ -51,6 +51,12 @@ werk/
 *.zip
 *_bank_audit_report.*
 
+# Wetgevingsdatabases & analyses (groot + lokaal herleidbaar, niet voor de publieke harnas)
+Wetgeving/
+*.db
+*.sqlite
+*.sqlite3
+
 # Python runtime & caches
 __pycache__/
 *.py[cod]
