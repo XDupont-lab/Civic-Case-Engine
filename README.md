@@ -1,14 +1,24 @@
-# Agentische Werkomgeving Basisadministratie (AWB)
+# Civic Helper (`Civic-Case-Engine`)
 
 [English](README.en.md)
 
-> **Definitie.** Agentische Werkomgeving Basisadministratie. Het ketengrootboek staat in het midden. Geld wordt twee keer geboekt, een overdracht één keer, en die post blijft open tot de andere kant tegenboekt.
+**Status:** Open-source hulpmiddel in actieve ontwikkeling (MIT-licentie). De applicatie heet Civic Helper; de repository heet nog `Civic-Case-Engine`.
 
-De werkomgeving houdt één beeld bij over zorg, loket en geld. Zij draait op de computer van de persoon. Het dossier, de brieven en de namen blijven buiten git. De persoon leest een brief en geeft het sein. Zolang een gesprek met een lokaal loket open is, gaat er geen ingebrekestelling weg en noemt het programma geen dwangsom.
+Civic Helper maakt complexe administraties van onder meer de Belastingdienst, verzekeraars, gemeenten, zorginstellingen en uitvoerings- of incassoorganisaties leesbaar en hanteerbaar voor burgers. In plaats van een losse map met pdf's biedt het een lokale, agentische AI-interface die een vertaalslag maakt tussen de leefwereld van de burger en de administratieve processen van de instantie.
 
-De maat voor de bouw staat in [APPLICATIE_SPECIFICATIE.md](APPLICATIE_SPECIFICATIE.md). Het venster heet Civic Helper. De repository heet nog `Civic-Case-Engine`.
+## Waarom dit werkt
 
-Wat hieronder staat is de architectuurnotitie. De definitie hierboven is de deur.
+Moderne taalmodellen beheersen het register waarin instanties zelf denken en schrijven. Ze herkennen intern jargon, kennen veel van de registers en databasesystemen waar gemeenten en landelijke uitvoeringsorganisaties mee werken (zoals de Basisregistratie Personen, gemeentelijke zaaksystemen en uitwisselingsknooppunten in de zorgketen), en weten hoe wetten, beleidsregels en protocollen op elkaar ingrijpen.
+
+Civic Helper zet die kennis niet in voor vrijblijvend chatten, maar bouwt er drie vaste pijlers omheen:
+
+- **Een lokale boekhoudkundige omgeving (ketengrootboek).** Alle acties en alle inkomende en uitgaande brieven worden lokaal vastgelegd met tijdstempel en controlewaarde (SHA-256). Het ketengrootboek past daarbij het principe van dubbel boekhouden toe op overdrachten tussen instanties: een verzoek of doorverwijzing blijft openstaan totdat de ontvangende kant aantoonbaar heeft gereageerd en tegen-geboekt. Zo gaat er niets ongemerkt verloren tussen afdelingen of loketten en blijft de dossiervorming voor beide kanten zuiver.
+- **Termijnen stellen en bewaken.** Bij elke stap worden wettelijke termijnen (zoals Awb-, Wmo-, AVG- en Woo-termijnen) berekend, vastgelegd en gevolgd, zonder automatisch te escaleren zolang een normaal gesprek openstaat.
+- **Multi-LLM audit-protocollen.** Taalmodellen zijn sterk in het vertalen van ambtelijke taal, maar kunnen ook dingen verzinnen of door elkaar halen. In communicatie met bijvoorbeeld de Belastingdienst, verzekeraars of een gemeente is dat onaanvaardbaar: voor de burger kan één verzonnen wetsartikel, fout bedrag of verkeerde datum een hele zaak beschadigen. Daarom wordt kritische tekst nooit blind op één model vertrouwd. Meerdere modellen controleren elkaars output op hallucinaties, verzonnen gegevens, logische gaten, onzuivere aannames en toon, aangevuld met vaste (deterministische) controles voor data en termijnen. De gebruiker leest daarna altijd zelf en beslist of er iets de deur uit gaat.
+
+Civic Helper werkt met echte dossiers lokaal op de eigen computer van de gebruiker; die dossiers en persoonsgegevens komen niet in de publieke repository terecht.
+
+De uitgebreide functionele maat voor de bouw staat in [APPLICATIE_SPECIFICATIE.md](APPLICATIE_SPECIFICATIE.md). De onderstaande secties bevatten de installatie-instructies en de verdiepende architectuurnotitie.
 
 ---
 
@@ -170,11 +180,11 @@ Civic_Helper/
 
 ---
 
-## 4. Hoe te gebruiken
+## 4. Gebruik en uitgangspunten
 
-De deur staat hierboven, onder Begin. `START.cmd` blijft het menu voor wie aan de motor bouwt.
+De startinstructies staan bovenaan onder **Begin**. `START.cmd` is het aanvullende menu voor wie zelf aan de motor bouwt.
 
-Een brief gaat pas weg nadat de persoon de tekst heeft gelezen en het sein heeft gegeven. De toets of de andere kant de overdracht heeft ingeboekt, is het ketengrootboek. Twee groene balies zonder tegenboeking zijn nog geen sluiting.
+Een brief of bericht gaat pas de deur uit nadat de gebruiker de tekst heeft gelezen en zelf toestemming heeft gegeven. Of een overdracht of verzoek daadwerkelijk is afgehandeld, wordt getoetst in het ketengrootboek: zonder aantoonbare tegenboeking of ontvangstreactie van de andere kant blijft een post openstaan.
 
 ---
 
