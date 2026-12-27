@@ -1,42 +1,50 @@
-# Agentic Workspace for Base Administration (AWB)
+# Civic Helper (`Civic-Case-Engine`)
 
 [Nederlands](README.md)
 
-> **Definition.** Agentic Workspace for Base Administration. The ketengrootboek is the centre: money is entered twice, a handover once, and it stays open until the other side books it.
+**Status:** Open-source tool in active development (MIT License). The desktop interface is called Civic Helper; the repository keeps the name `Civic-Case-Engine`.
 
-Ketengrootboek is the chain ledger. Money already has a double entry. A handover between people is entered once. That entry stays open until the receiving side books the counter-entry. Two green counters without that counter-entry are not a close.
+Civic Helper makes complex bureaucracies — including tax authorities, insurers, municipalities, healthcare providers, and enforcement or collection agencies — legible and manageable for citizens. Instead of a loose folder of PDFs, it provides a local agentic AI interface that translates between everyday life and institutional administration.
 
-The workspace keeps one picture across care, desks, and money. It runs on the person's own computer. The case file, the letters, and the names stay out of git. The person reads a draft and gives the go-ahead before anything is sent. While a conversation with a local desk is still open, the program does not send a formal notice of default and does not name a penalty amount.
+## Why this approach works
 
-The build standard is [APPLICATIE_SPECIFICATIE.md](APPLICATIE_SPECIFICATIE.md), in Dutch. The window is called Civic Helper. The repository is still named `Civic-Case-Engine`.
+Modern language models understand the internal language of institutions. They recognize bureaucratic jargon, are familiar with the registers and database systems used by municipalities and national agencies (such as population registries, case management systems, and healthcare clearinghouses), and understand how statutes, policies, and protocols interact.
 
-The longer architecture notes in this repository are in Dutch. This file is the door.
+Rather than offering open-ended chat, Civic Helper anchors that capability in three core pillars:
+
+- **A local accounting environment (chain ledger / ketengrootboek).** Every action and every incoming or outgoing letter is recorded locally with a timestamp and a SHA-256 checksum. Applying double-entry bookkeeping principles to handovers between institutions, a request or referral remains open until the receiving side demonstrably responds and books the counter-entry. Nothing quietly disappears between desks or departments.
+- **Deadline tracking and restraint.** Statutory deadlines (for Dutch administrative law, care, privacy, and FOIA frameworks such as Awb, Wmo, AVG, and Woo) are calculated, logged, and monitored at every step. As long as a normal conversation with a desk remains open, the program does not automatically escalate or send a formal notice of default.
+- **Multi-LLM audit protocols.** Language models are strong at translating institutional language, yet they can also invent citations, mix up numbers, or state assumptions as fact. In critical correspondence with tax authorities, insurers, or municipalities, a single fabricated statute, wrong amount, or wrong date can damage a citizen's case. Civic Helper therefore never trusts a single model blindly: multiple independent models cross-check outputs for hallucinations, fabricated details, logical gaps, unsupported assumptions, and tone, paired with deterministic checks for dates and deadlines. The user always reads and decides before anything is sent.
+
+Civic Helper works on real case files locally on the user's own computer. Personal dossiers, letters, and identifiers do not belong in the public repository.
+
+The full build specification is in [APPLICATIE_SPECIFICATIE.md](APPLICATIE_SPECIFICATIE.md) (in Dutch). Most in-depth architecture notes in this repository are written in Dutch.
 
 ## Start
 
-1. Clone the repository and enter it.
+1. Clone the repository and enter it:
    ```bash
    git clone https://github.com/XDupont-lab/Civic-Case-Engine.git
    cd Civic-Case-Engine
    ```
-2. On Windows, `CivicHelper.cmd` opens the window. On Linux, `hulp/start_venster.sh` opens the same window.
-3. A clean computer starts with `ontkiem.py`. One ordinary mail address is enough to begin. A model key stays in the environment. The window does not ask for one.
-4. `START.cmd` and `start_linux.sh` are the builder menu. That menu is not the door.
+2. On Windows, `INSTAP.cmd` (or `INSTAP_WINDOWS.cmd`) runs the two-stage setup, and `CivicHelper.cmd` opens the desktop window directly. On Linux, `hulp/start_venster.sh` opens the same window.
+3. A clean machine starts with `ontkiem.py`. API keys stay in environment variables and are never written into files or git.
+4. `START.cmd` and `start_linux.sh` are the builder menu for working on the underlying engine.
 
-Whether a handover closes is tested by `Ketengrootboek/sluiting.py`. If the counter-entry is missing, the entry stays open. The public example is called Voorbeeldstad. A path into a personal case file does not belong in `interfaces.json`.
+Whether a handover closes is tested by `Ketengrootboek/sluiting.py`. Without a counter-entry, the entry stays open. The public example uses fictional data (`Voorbeeldstad`). A path into a personal case file never belongs in `interfaces.json`.
 
 ## What sits where
 
 | Piece | Role |
 |---|---|
 | `gui/` | Civic Helper 0.3 multi-agent Tafel interface (PyQt6, indexer, archiver, dispatch). |
-| `hulp/` | The lightweight classic window. `venster.py` draws it. `lus.py` talks to the local agent. |
-| `Ketengrootboek/` | The chain ledger. `sluiting.py` tests the counter-entry. |
-| `_engine/` | Clocks, timeline, gates, and the glue check. No vector search. A repeated word is not a link. |
-| `APPLICATIE_SPECIFICATIE.md` | What the program is for, and the order in which it is built. |
-| `werk/` | The person's case. Git ignores it. |
+| `hulp/` | Lightweight classic window (`venster.py` and `lus.py`). |
+| `Ketengrootboek/` | The chain ledger. `sluiting.py` verifies whether a handover has a counter-entry. |
+| `_engine/` | Deterministic clocks, timeline weaver, bank audit, letter gates, and relational checks (no vector search). |
+| `APPLICATIE_SPECIFICATIE.md` | Full specification and build order (Dutch). |
+| `werk/` | Local case folder, ignored by git. |
 
-A local case folder can be pointed at with the environment variable `CCE_DOSSIER`. The program does not ship a path to one.
+A local case folder can be pointed at using the `CCE_DOSSIER` environment variable. The repository does not ship a path to one.
 
 ---
 
